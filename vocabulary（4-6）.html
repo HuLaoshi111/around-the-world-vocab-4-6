@@ -1,0 +1,181 @@
+好的，我已将词汇表中的 “接口” 更改为 “借口”，并相应地更新了它的英文翻译。
+
+以下是最终版本的 HTML/JavaScript 代码片段，您可以保存为 .html 文件并在浏览器中打开使用。
+
+💻 更新后的交互式词汇表代码（横向排列）
+HTML
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《环游地球八十天》第四——六章生词表</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .vocabulary-container {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 15px; 
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+        .word-wrapper {
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+        }
+        .word-item {
+            cursor: pointer;
+            padding: 8px 15px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 5px;
+            transition: background-color 0.2s, transform 0.1s;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-align: center;
+            width: 100%; 
+        }
+        .word-item:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+        }
+        .word-item:active {
+            background-color: #1a608d;
+        }
+        .translation {
+            margin-top: 5px;
+            color: #e74c3c;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-align: center;
+            height: 1.2em; 
+            opacity: 0; 
+            transition: opacity 0.5s;
+        }
+        .translation.visible {
+            opacity: 1; 
+        }
+        .note {
+            margin-top: 20px;
+            margin-bottom: 20px;
+            padding: 10px;
+            border-left: 5px solid #2ecc71;
+            background-color: #e8f8f5;
+            color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>《环游地球八十天》第四——六章生词表</h1>
+
+    <div class="note">
+        **使用方法:** 点击蓝色词汇按钮，即可听到发音，按钮下方会同时显示或隐藏它的英文翻译。
+    </div>
+
+    <div class="vocabulary-container">
+        </div>
+
+    <script>
+        const vocabulary = {
+            '码头': 'pier; wharf; dock',
+            '警察局': 'police station',
+            '奖金': 'bonus; award money',
+            '护照': 'passport',
+            '领事馆': 'consulate',
+            '签证': 'visa',
+            '拘票': 'warrant of arrest',
+            '线索': 'clue; thread',
+            '节省': 'to save; to economize',
+            '怀疑': 'to suspect; to doubt',
+            '借口': 'excuse; pretext', // *** 已更新 ***
+            '影响': 'influence; effect; to affect',
+            '晕船': 'seasick; motion sickness',
+            '客舱': 'cabin (of a ship)',
+            '继续': 'to continue; to proceed',
+            '庙': 'temple; shrine',
+            '心血来潮': 'sudden impulse',
+            '规定': 'regulation; rule',
+            '宗教': 'religion',
+            '垂头丧气': 'dejected; crestfallen',
+            '列车长': 'conductor (on a train)',
+            '铁路': 'railway; railroad',
+            '火冒三丈': 'to be furious; to flare up in anger',
+            '揍': 'to beat; to hit; to thrash',
+            '熟悉': 'to be familiar with; to know well',
+            '出租': 'to rent; to hire out',
+            '拒绝': 'to refuse; to reject',
+            '向导': 'guide (person)'
+        };
+
+        const container = document.querySelector('.vocabulary-container');
+
+        // 动态生成HTML元素
+        for (const [chinese, english] of Object.entries(vocabulary)) {
+            const wrapper = document.createElement('div');
+            wrapper.classList.add('word-wrapper');
+
+            const item = document.createElement('div');
+            item.classList.add('word-item');
+            item.textContent = chinese;
+            // 绑定点击事件，调用函数
+            item.onclick = () => showTranslationAndSpeak(chinese, item);
+
+            const translation = document.createElement('span');
+            translation.classList.add('translation');
+            translation.textContent = english;
+            
+            wrapper.appendChild(item);
+            wrapper.appendChild(translation);
+            container.appendChild(wrapper);
+        }
+        
+        /**
+         * 显示/隐藏翻译并朗读文本
+         * @param {string} chineseText 要朗读的中文文本
+         * @param {HTMLElement} itemElement 触发事件的词汇元素 (蓝色按钮)
+         */
+        function showTranslationAndSpeak(chineseText, itemElement) {
+            // 1. 显示/隐藏翻译
+            const translationElement = itemElement.nextElementSibling;
+            if (translationElement) {
+                translationElement.classList.toggle('visible'); 
+            }
+
+            // 2. 朗读功能
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(chineseText);
+                utterance.lang = 'zh-CN'; 
+                utterance.rate = 1.0; 
+                utterance.pitch = 1.0; 
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                console.warn('浏览器不支持 Web Speech API 语音合成功能。');
+            }
+        }
+    </script>
+
+</body>
+</html>
